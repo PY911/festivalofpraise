@@ -1,13 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { CalendarDays, Heart, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import weddingPhoto1 from "@/assets/wedding/moses-and-doreen-01.jpeg";
-import weddingPhoto2 from "@/assets/wedding/moses-and-doreen-02.jpeg";
-import weddingPhoto3 from "@/assets/wedding/moses-and-doreen-03.jpeg";
-import weddingPhoto4 from "@/assets/wedding/moses-and-doreen-04.jpeg";
-import weddingPhoto5 from "@/assets/wedding/moses-and-doreen-05.jpeg";
-import weddingPhoto6 from "@/assets/wedding/moses-and-doreen-06.jpeg";
 import hero from "@/assets/hero-field.jpg";
 import logo from "@/assets/bethlehem-logo.jpg";
 import anniversaryLockup from "@/assets/festival-of-praise-anniversary-lockup.png";
@@ -58,7 +52,6 @@ export const Route = createFileRoute("/")({
 });
 
 const NAV = [
-  ["Wedding", "wedding"],
   ["Countdown", "countdown"],
   ["About", "about"],
   ["Details", "details"],
@@ -257,59 +250,6 @@ function Hero() {
           >
             Share the Event
           </a>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function WeddingBanner() {
-  const photos = [
-    ["Moses and Doreen smiling together outdoors", weddingPhoto1],
-    ["Moses and Doreen embracing", weddingPhoto2],
-    ["Moses and Doreen sharing a close moment", weddingPhoto3],
-    ["Moses and Doreen standing together", weddingPhoto4],
-    ["Moses and Doreen laughing together", weddingPhoto5],
-    ["Moses and Doreen posing together outdoors", weddingPhoto6],
-  ] as const;
-
-  return (
-    <section id="wedding" className="px-5 py-16 sm:py-20">
-      <div className="mx-auto grid max-w-6xl overflow-hidden rounded-[2rem] border border-rose-200/70 bg-[#fff8f5] shadow-xl md:grid-cols-[1.05fr_.95fr]">
-        <div className="flex flex-col items-center justify-center px-6 py-12 text-center sm:px-12 md:items-start md:text-left">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.3em] text-rose-800">
-            <Heart aria-hidden className="h-4 w-4 fill-rose-700" />A wedding celebration
-          </div>
-          <h2 className="mt-5 font-display text-4xl font-black leading-tight text-[#432534] sm:text-5xl">
-            Moses <span className="text-rose-700">&amp;</span> Doreen
-          </h2>
-          <div className="mt-5 inline-flex items-center gap-3 rounded-full border border-rose-200 bg-white/80 px-5 py-3 text-left text-[#765b66]">
-            <CalendarDays aria-hidden className="h-5 w-5 shrink-0 text-rose-700" />
-            <span>
-              <span className="block text-xs font-bold uppercase tracking-wider text-rose-800">
-                Wedding day
-              </span>
-              <span className="font-semibold">Easter Saturday · March 27, 2027</span>
-            </span>
-          </div>
-          <p className="mt-4 max-w-md text-base leading-relaxed text-[#765b66] sm:text-lg">
-            Every love story is made of little moments that bring two hearts closer. For Moses and
-            Doreen, those moments became a promise to walk through life together. This Easter
-            Saturday, family and friends will celebrate the beginning of their next chapter.
-          </p>
-        </div>
-        <div className="grid grid-cols-2 gap-3 bg-[radial-gradient(ellipse_at_top_right,#f4c9d1,transparent_60%),linear-gradient(135deg,#efd9cd,#f8eee8)] p-5 sm:grid-cols-3 sm:gap-4 sm:p-8">
-          {photos.map(([alt, src]) => (
-            <img
-              key={src}
-              src={src}
-              alt={alt}
-              width={768}
-              height={1024}
-              loading="lazy"
-              className="aspect-[4/5] w-full rounded-xl border-4 border-white/90 object-cover shadow-lg"
-            />
-          ))}
         </div>
       </div>
     </section>
@@ -671,7 +611,6 @@ function Index() {
       <Header />
       <main>
         <Hero />
-        <WeddingBanner />
         <Countdown />
         <About />
         <Details />
